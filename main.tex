@@ -1,0 +1,1365 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.08in,textheight=9in,centering]{geometry}
+\usepackage{lmodern}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={A Uniform High-Index Dirichlet–Buckling Separation for Planar Convex Domains},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Spectral inequalities for the Dirichlet Laplacian and the clamped buckling problem}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Om}{\Omega}
+\newcommand{\clOm}{\overline{\Omega}}
+\newcommand{\bd}{\partial\Omega}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\setlength{\emergencystretch}{1.2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{A Uniform High-Index Dirichlet--Buckling Separation for Planar Convex Domains}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 17, 2026}
+
+\makeatletter
+\let\papertitle\@title
+\renewcommand{\@title}{\parbox{.80\textwidth}{\centering\papertitle}}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every bounded open convex domain in the plane we compare the number
+of Dirichlet eigenvalues strictly below $t$ with the number of clamped
+buckling eigenvalues at most $t$. Once the latter count is nonzero and
+$P\sqrt t$ is large, the difference is at least $cP\sqrt t$, where $P$ is
+the perimeter and $c>0$ is absolute. Consequently the $k$th buckling
+eigenvalue strictly exceeds the Dirichlet eigenvalue of index
+$k+\lceil a\sqrt k\rceil$ for all sufficiently large $k$, uniformly in the
+domain. The order of the shift is sharp on the disk. We realize the
+difference of counts as a positive index on Helmholtz waves. Three
+successive billiard chords in a limiting convex body yield a space of
+positive directions; when the transverse size stays bounded in wavelength
+units, a missing interval of longitudinal frequencies gives the gain.
+\end{abstract}
+
+\section{The comparison and its endpoints}\label{sec:comparison}
+
+Let $\Om\subset\R^2$ be nonempty, bounded, open and convex, with perimeter
+$P$ and diameter $D$. Write $\lambda_j=\lambda_j(\Om)$ for the Dirichlet
+eigenvalues of $-\Delta$ and $\Lambda_j=\Lambda_j(\Om)$ for the clamped
+buckling eigenvalues. We order both spectra increasingly, with
+multiplicities, starting at $1$. Their variational quotients are
+\[
+  \frac{\norm{\nabla u}_2^2}{\norm{u}_2^2}
+       \quad (0\ne u\in H^1_0(\Om)),\qquad
+  \frac{\norm{\Delta u}_2^2}{\norm{\nabla u}_2^2}
+       \quad (0\ne u\in H^2_0(\Om)),
+\]
+where $H^m_0$ denotes closure of the test functions in $H^m$. For $t>0$ set
+\[
+  d(t)=\#\{j:\lambda_j<t\},\qquad b(t)=\#\{j:\Lambda_j\le t\},
+  \qquad G(t)=d(t)-b(t).
+\]
+The different endpoints are essential: at $t=\Lambda_k$ we want to
+count the entire buckling eigenspace and none of the Dirichlet
+eigenspace at that energy.
+
+\begin{theorem}[Uniform separation]\label{thm:main}
+There are absolute constants $c>0$ and $0<R_0<\infty$ such that
+\begin{equation}\label{eq:perimeter}
+   b(t)\ge1,\quad P\sqrt t\ge R_0
+   \qquad\Longrightarrow\qquad d(t)-b(t)\ge cP\sqrt t .
+\end{equation}
+In particular, $G(t)\ge cP\sqrt t-C$ for $t\ge\Lambda_1$, with $C=cR_0$.
+There are absolute constants $a>0$ and $K<\infty$ such that
+\begin{equation}\label{eq:shift}
+   \boxed{\ \lambda_{k+\lceil a\sqrt{k}\rceil}(\Om)<\Lambda_k(\Om)
+                  \qquad(k\ge K).\ }
+\end{equation}
+All four constants are independent of $\Om$. The proof is non-effective.
+\end{theorem}
+
+Payne's comparison \cite{P} is the \emph{non-strict} inequality
+$\lambda_{k+1}\le\Lambda_k$. Friedlander \cite{F04} studied the first
+comparison and related inequalities; his note \cite{F21} discusses a
+boundary formulation and the admissibility of trial functions.
+Levitin and Polterovich \cite{LP} prove the non-strict comparison for odd
+indices. Here the index threshold is uniform over all planar convex
+domains, including those of arbitrarily large aspect ratio. We give no
+numerical cutoff and make no claim to settle all remaining even indices.
+The low-index comparisons in \cite{WP1} and the Dirichlet counting
+deficit in \cite{WP2} are independent companion results. None of these
+works is needed in the proof.
+
+\subsection{Consequences of the counting estimate}
+
+The form argument in Section~\ref{sec:index} gives $G(t)\ge0$ at every
+energy. This proves the assertion with the additive constant once
+\eqref{eq:perimeter} is known. In fact, for every $t>0$,
+\[
+  G(t)\ge\min\{d(t),(cP\sqrt t-C)_+\},\qquad x_+=\max\{x,0\},
+\]
+since $G(t)=d(t)$ when $b(t)=0$. At a last index $k=b(\Lambda_k)$ the
+strict shift by one is equivalent to $G(\Lambda_k)\ge1$. If
+$k<b(\Lambda_k)$, then $d(\Lambda_k)\ge b(\Lambda_k)>k$ already.
+
+For later use recall that $2D\le P\le\pi D$. The two arcs joining
+diametral points give the lower bound. For the upper bound, the total
+variation of the projection of the boundary onto a line is twice the
+width in that direction, by convexity. Integrating over directions in
+$[0,\pi)$ and using $\int_0^\pi\abs{\cos\theta}\dd\theta=2$ gives $P$
+as the integral of the widths, each at most $D$.
+
+Take $t=\Lambda_k$. Enclosing $\Om$ in a square of side $D$ and counting
+positive integer pairs gives
+\[
+  k\le b(t)\le d(t)\le D^2t/\pi^2,\qquad P\sqrt t\ge 2\pi\sqrt k .
+\]
+For $2\pi\sqrt k\ge R_0$, \eqref{eq:perimeter} gives
+$d(t)\ge k+2\pi c\sqrt k$. Rounding up proves \eqref{eq:shift} with
+$a=2\pi c$.
+
+\begin{corollary}[All indices on elongated domains]\label{cor:strip}
+If $\Om$ lies in a strip of width $w$ and
+$P/w\ge R_0/(\sqrt2\,\pi)$, then
+\[
+  \lambda_{k+1}(\Om)<\Lambda_k(\Om)\qquad\text{for every }k\ge1.
+\]
+\end{corollary}
+\begin{proof}
+The section estimate of Lemma~\ref{lem:transverse} gives
+$\Lambda_1\ge2\pi^2/w^2$. Thus $P\sqrt{\Lambda_k}\ge R_0$ for every $k$,
+and the integer $G(\Lambda_k)$ is positive by \eqref{eq:perimeter}.
+\end{proof}
+
+In particular an obstruction to the strict shift by one must have both
+bounded index and bounded aspect ratio. The restriction on $b(t)$ in
+\eqref{eq:perimeter} cannot be replaced by $t>\lambda_1$. On the
+rectangle of sides $L,\pi$, take $t=1+2\pi^2/L^2$. For large $L$ one
+has $\lambda_1<t$, $d(t)=1$ and $b(t)=0$, the last assertion following
+from $\Lambda_1\ge2$. Yet $P\sqrt t\to\infty$.
+
+\subsection{The disk and the boundary phase}\label{subsec:disk}
+
+\begin{remark}[Equality and the order of the shift]\label{rem:disk}
+On the unit disk, with $j_{m,n}$ the $n$th positive zero of $J_m$,
+\[
+  \lambda_2=\Lambda_1=j_{1,1}^2,\qquad
+  \lambda_4=\Lambda_3=j_{2,1}^2 .
+\]
+Thus a strict all-index assertion would be false. To see the equalities,
+separate variables in angular order $m\ge0$. At frequency $s>0$ the
+regular Dirichlet radial factor is $J_m(sr)$. The regular solutions of
+$\Delta(\Delta+s^2)u=0$ in this order are spanned by $J_m(sr)$ and
+$r^m$: indeed the two factors split the solution into Helmholtz and
+harmonic parts. Imposing zero trace leaves
+$J_m(sr)-J_m(s)r^m$, whose derivative at $r=1$ is $-sJ_{m+1}(s)$.
+The multiplicities are $1$ for $m=0$ and $2$ otherwise. For fixed $n$,
+$j_{m,n}$ increases strictly with $m$ by the radial min--max principle:
+the form domain can only shrink and the potential $m^2/r^2$ increases
+by at least $2m+1$ at each step. Also $j_{2,1}<j_{0,2}$: at $s=j_{0,2}$
+one has $J_1(s)=-J_0'(s)<0$, so $J_2(s)=2J_1(s)/s-J_0(s)<0$, whereas
+$J_2$ is positive near zero. This proves the indicated ordering.
+
+With the \emph{same} endpoint on both counts, say $\le$, the difference
+telescopes. Writing $N_m(s)=\#\{n:j_{m,n}\le s\}$, we obtain
+\[
+ \#\{j:\lambda_j\le t\}-b(t)=N_0(\sqrt t)+N_1(\sqrt t)
+                         =\frac{2\sqrt t}{\pi}+O(1).
+\]
+For the last estimate, $U(r)=\sqrt r\,J_m(r)$ satisfies
+$U''+U=V_mU$, where $V_m=(m^2-1/4)/r^2$. For any nonzero real solution
+write $(U,U')=\rho(\sin\phi,\cos\phi)$. Then
+\[
+  \phi'=1-V_m\sin^2\phi,\qquad (\log\rho)'=V_m\sin\phi\cos\phi .
+\]
+Since $V_m$ is integrable at infinity, $\phi(r)=r+O(1)$ and $\rho$ tends
+to a positive limit. This proves the fixed-order count and also excludes
+square integrability of $U$ at infinity.
+
+The Dirichlet count on the disk is $t/4+o(t)$: bracket by Dirichlet
+squares inside and Neumann squares covering the disk. For fixed mesh,
+counting lattice points in a quadrant gives each square's area times
+$t/(4\pi)+o(t)$; now send the mesh to zero. Hence $b(t)\sim t/4$ as
+well. Along the last indices $k=b(\Lambda_k)$ we conclude that
+\[
+   d(\Lambda_k)-k\le \frac{2}{\pi}\sqrt{\Lambda_k}+O(1)
+                      =\bigl(4/\pi+o(1)\bigr)\sqrt k .
+\]
+The uniform order $\sqrt k$ in \eqref{eq:shift} is therefore sharp.
+\end{remark}
+
+The disk difference contributes $1/\pi^2$ per unit of $P\sqrt t$.
+In the notation of the two-term disk formula of Buoso, Luzzini,
+Provenzano and Stubbe \cite[Theorem~3.1]{BLPS}, the coefficient of
+$P\sqrt t$ in the buckling count is $-c_B$, where
+\[
+   c_B=\frac{1}{4\pi}+\frac{1}{\pi^2}.
+\]
+There is a useful flat calculation of the additional term. In $y>0$
+at frequency one let $p\in(-1,1)$ be the tangential frequency,
+$r=\sqrt{1-p^2}$ and $\alpha=\arccos\abs p$. After suppressing the
+tangential factor, the clamped combination
+$e^{-\ii ry}+R e^{\ii ry}+H e^{-\abs p y}$ satisfies
+\[
+  1+R+H=0,\qquad \ii r(R-1)-\abs p H=0.
+\]
+Thus $R=-e^{-2\ii\alpha}$ in place of $-1$. Integrating the relative
+phase loss divided by $2\pi$ gives
+\[
+  \int_{-1}^1\frac{2\arccos\abs p}{2\pi}\,\frac{\mathrm dp}{2\pi}
+  =\frac{1}{\pi^2}.
+\]
+This calculation suggests the angles in Section~\ref{sec:reflection};
+it is not a spectral remainder estimate. We use no two-term Weyl law.
+
+\subsection{Outline and normalization}
+
+We count additional negative directions of a single form, without
+subtracting separate Weyl estimates or identifying the two boundary
+monodromies. An exact
+Helmholtz solution supplies a direction orthogonal to the clamped space
+for this form. Its gain is a boundary flux less the energy of a harmonic
+extension. Three successive chords suffice for a positive gain if the
+four angles of incidence, measured from the tangents, sum to more than
+$\pi$. We first find such chords in a limiting body, then construct a
+space of middle waves and synthesize the neighboring waves from their
+traces. The estimates hold for arbitrary superpositions. Only a finite
+regular trajectory of the limit is needed; the approximating boundaries
+need not be smooth. If the transverse size stays bounded we instead
+localize into periodic rectangles.
+
+Dilating $\Om$ by $\sqrt t$ divides both spectra by $t$. Henceforth the
+energy is one, and all lengths, including $D$ and $P$, refer to the
+dilated domain. We work over $\C$, with inner products linear in the
+first variable. Implicit constants in $\lesssim$ and $\asymp$ are
+independent of the growing length scale.
+
+\section{An exact boundary test at every energy}\label{sec:index}
+
+Let $A=-\Delta_D$ on $L^2(\Om)$ and set
+\[
+  X=\mathcal D(A)=\{u\in H^1_0(\Om):\Delta u\in L^2(\Om)\},
+  \qquad Y=H^2_0(\Om).
+\]
+On $X$ consider the Hermitian form
+\[
+  B(u,v)=\ip{Au}{Av}-\ip{\nabla u}{\nabla v}.
+\]
+Its negative index is $d(1)$ and its radical is $\ker(A-1)$, by the
+Dirichlet eigenbasis. The clamped eigenfunctions with $\Lambda_j\le1$
+span a nonpositive space $E\subset Y$ of dimension $b(1)$. Moreover
+$Y\cap\ker(A-1)=\{0\}$: the zero extension of such a function belongs
+to $H^2(\R^2)$ and solves $(-\Delta-1)u=0$ on $\R^2$. Its Fourier
+transform is supported on the unit circle and belongs to $L^2$, hence
+vanishes.
+
+For a smooth entire solution $-\Delta w=w$, let $H$ minimize Dirichlet
+energy in $w+H^1_0(\Om)$. Thus $H$ is the harmonic extension of the
+trace of $w$, and $v=w-H\in X$ satisfies $Av=w$. We have
+\begin{equation}\label{eq:boundary}
+ \begin{aligned}
+   B(v,z)&=\ip{w}{(-\Delta-1)z}=0\qquad(z\in Y),\\
+   -B(v,v)&=Q(w):=\Real\int_{\bd}\overline w\,\partial_\nu w\dd\sigma
+                         -\int_\Om\abs{\nabla H}^2\dd x .
+ \end{aligned}
+\end{equation}
+Here $\nu$ is the outward unit normal and $\mathrm d\sigma$ is arclength.
+The first identity follows by test-function approximation in $Y$. For
+the second, use $\norm{\nabla v}_2^2=\norm{\nabla w}_2^2-\norm{\nabla H}_2^2$
+and Green's formula for $w$. Only Lipschitz regularity is needed.
+Away from a Dirichlet eigenvalue this is the difference of the Helmholtz
+and harmonic Dirichlet-to-Neumann forms.
+
+\begin{proposition}[Index principle]\label{prop:index}
+Let $u\mapsto w(u)$ be a linear family of entire Helmholtz solutions
+on a parameter space of dimension $m$. If $Q(w(u))>0$ for every
+$u\ne0$, then
+\begin{equation}\label{eq:index}
+                         G(1)\ge m .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:boundary} the resulting $v$'s form an $m$-dimensional
+negative space $F$ orthogonal to $Y$ for $B$. Thus $E\oplus F$ is a
+direct nonpositive sum. Its projection onto the negative Dirichlet
+spectral space is injective. Indeed, a vector in the kernel of this
+projection has $B\ge0$, so its $F$ component vanishes and it lies in
+the full radical. It then belongs to $Y\cap\ker(A-1)=\{0\}$.
+Consequently $b(1)+m\le d(1)$, also for $m=0$.
+\end{proof}
+
+\subsection{The nullity correction}
+
+Only \eqref{eq:index} will be needed. We give the converse to identify
+the index at a common eigenvalue, where simply subtracting the negative
+indices of the full and restricted forms would give the wrong endpoint.
+The positive (respectively negative) index is the supremum of dimensions
+of strictly positive (respectively negative) subspaces.
+
+\begin{proposition}[Exact index]\label{prop:exact}
+On either the finite sums of plane waves of frequency one or the
+Herglotz waves of that frequency with square-integrable densities,
+\begin{equation}\tag{4a}\label{eq:exact}
+                       G(1)=\ind_+ Q .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equip $X$ with the norm $\norm{Au}_2$. The Hessian identity
+$\norm{D^2u}_2^2=\norm{\Delta u}_2^2$ for test functions, followed by
+Poincaré's inequality and closure, shows that $Y$ is closed in $X$.
+Under the isometry $A:X\to L^2(\Om)$ the operator of $B$ is
+$I-A^{-1}$, the identity minus a compact self-adjoint operator.
+Compression to $Y$ preserves this structure. Let $N$ be the radical of
+$B|_Y$, put $m=\dim N$, and write $Y=Y_0\oplus N$ using Hilbert
+orthogonality. On $Y_0$ the representing operator is boundedly
+invertible, with negative index $b(1)-m$. Solving for the $Y_0$
+projection with this inverse gives the $B$-orthogonal decomposition
+\[
+             X=Y_0\oplus Z,\qquad Z=Y_0^{\perp_B}.
+\]
+The pairing of $N$ with $Z$ has rank $m$; otherwise a nonzero element of
+$N$ belongs to the full radical. Choose $m$ vectors in $Z$ dual to a
+basis of $N$. Together with that basis they span a nondegenerate space
+of signature $(m,m)$, since the matrix is
+$\left(\begin{smallmatrix}0&I\\ I&C\end{smallmatrix}\right)$ with $C$
+Hermitian (subtract half the $C$ block using the first basis vectors).
+If $Z_0$ is its $B$-orthogonal complement in $Z$, then
+$Y^{\perp_B}=N\oplus Z_0$. Counting negative directions gives
+\[
+  d(1)=(b(1)-m)+m+\ind_-\bigl(B|_{Y^{\perp_B}}\bigr).
+\]
+
+Testing against compactly supported functions and then taking closure
+shows that $A$ maps $Y^{\perp_B}$ onto precisely
+\[
+    \mathcal S=\{w\in L^2(\Om):(-\Delta-1)w=0\text{ in distributions}\}.
+\]
+On $\mathcal S$ the continuous form corresponding to $-B$ is
+$\ip{w}{A^{-1}w}-\norm w_2^2$, equal to \eqref{eq:boundary} for smooth
+waves. Before scaling, $-\Delta w=tw$ gives $w-H=tA^{-1}w$, and the
+boundary flux less harmonic energy is
+$t^2\ip{w}{A^{-1}w}-t\norm w_2^2$.
+
+It remains to prove density of finite sums of plane waves in $\mathcal S$.
+If $g\in L^2(\Om)$ annihilates all such waves, extend it by zero. Its
+Fourier transform is smooth, vanishes on the unit circle and has bounded
+first derivatives there. Hence
+\[
+               \widehat v(\xi)=\frac{\widehat g(\xi)}{\abs\xi^2-1}
+\]
+defines $v\in H^2(\R^2)$: the quotient is bounded near the circle and
+gains two derivatives at infinity. Now $(-\Delta-1)v=g$ globally.
+Outside a large disk each angular coefficient is a combination of
+$J_n$ and $Y_n$. No nonzero such combination is in $L^2(r\dd r)$ at
+infinity, by the radial equation in Remark~\ref{rem:disk} applied to
+its real and imaginary parts. Thus $v$ vanishes there. Analyticity on
+the connected exterior of $\clOm$ gives $v=0$ off $\clOm$; indeed,
+$(x,s)\mapsto e^s v(x)$ is harmonic on $(\R^2\setminus\clOm)\times\R$.
+Inward homotheties about an interior point move the
+support compactly into $\Om$ and converge to the identity in $H^2$.
+Smoothing then approximates $v$ in $H^2$ by test functions in $\Om$.
+It follows that $g=(-\Delta-1)v$ annihilates every member of $\mathcal S$.
+
+Plane waves are themselves limits on bounded sets of Herglotz waves,
+by angular averaging over shrinking arcs. In either dense space we may
+approximate a basis of any finite positive subspace; continuity preserves
+positive definiteness of its Gram matrix. This proves \eqref{eq:exact}.
+\end{proof}
+
+\begin{remark}
+Compare Friedlander's Neumann-to-Laplacian formulation and the warning
+on admissibility in \cite{F21}. The trial $v=w-H$ in
+\eqref{eq:boundary} has zero trace \emph{and} satisfies
+$\Delta^2v+\Delta v=0$ distributionally. The index is not obtained by
+optimizing over arbitrary zero-trace trials in place of these solutions.
+No simplicity assumption or displacement of a spectral pole is required.
+\end{remark}
+
+\section{A finite form for three successive chords}\label{sec:reflection}
+
+Consider three oriented chords joining successive points
+$q_0,q_1,q_2,q_3$ on a convex boundary. Assume that the boundary has a
+unique tangent at each point, that the chords are transverse there, and
+that the two intermediate reflections are specular. Let $\omega_j$ be
+the unit direction from $q_j$ to $q_{j+1}$. Choose a unit tangent at
+each $q_i$ and denote by $p_i$ the signed tangential component of the
+unit ray. It is the same for the arriving and departing directions at
+an intermediate point. Put
+\[
+   \alpha_i=\arccos\abs{p_i},\qquad r_i=\sin\alpha_i,\qquad
+   h_i=\frac{\abs{p_i}}{r_i}=\cot\alpha_i .
+\]
+We shall use only $0<\alpha_i<\pi/2$.
+
+The following finite form predicts the gain in \eqref{eq:boundary}.
+Number the waves $0,1,2$ in chord order. At a shared contact suppose
+their traces agree, with squared norm $1/r_i$. The outward normal
+derivative should be $+\ii r_i$ times the arriving trace and $-\ii r_i$
+times the departing trace. Extending a tangential mode into the domain
+with factor $e^{-\abs{p_i}y}$ costs $\abs{p_i}$ times its squared trace
+norm. Thus for $z=(z_0,z_1,z_2)\in\C^3$, with $z_{-1}=z_3=0$, set
+\begin{equation}\label{eq:finite}
+  L(z)=\sum_{i=0}^3\left\{
+       2\Real(\ii z_{i-1}\overline{z_i})-h_i\abs{z_{i-1}+z_i}^2
+                          \right\}.
+\end{equation}
+We justify this model for a whole space of waves in
+Section~\ref{sec:construction}.
+
+\begin{lemma}[Angle criterion]\label{lem:angle}
+If $\alpha_0+\alpha_1+\alpha_2+\alpha_3>\pi$, there is a unit vector
+$z\in\C^3$ with $L(z)>0$.
+\end{lemma}
+\begin{proof}
+The matrix of $-L$ is tridiagonal, with diagonal $h_j+h_{j+1}$,
+$0\le j\le2$, and successive off-diagonal moduli
+$\sqrt{1+h_i^2}=\csc\alpha_i$, $i=1,2$. Its leading determinants satisfy
+\[
+  D_0=1,\qquad D_1=h_0+h_1,\qquad
+  D_\ell=(h_{\ell-1}+h_\ell)D_{\ell-1}
+                -\csc^2\alpha_{\ell-1}\,D_{\ell-2}\quad(\ell=2,3).
+\]
+The sine addition formula gives
+\[
+ D_\ell=\frac{\sin(\alpha_0+\cdots+\alpha_\ell)}
+                 {\prod_{i=0}^{\ell}\sin\alpha_i},\qquad 1\le\ell\le3 .
+\]
+The four-angle sum lies strictly between $\pi$ and $2\pi$, so $D_3<0$.
+Thus $-L$ has a negative eigenvalue.
+\end{proof}
+
+\section{Four distinct contacts on a convex body}\label{sec:geometry}
+
+\begin{lemma}[Geometry of the limiting body]\label{lem:geometry}
+Every compact planar convex body with interior admits a three-chord
+configuration as in Section~\ref{sec:reflection}, with four distinct
+contacts, $0<\alpha_i<\pi/2$ and $\sum_{i=0}^3\alpha_i>\pi$.
+\end{lemma}
+
+We call a point of differentiability of the boundary \emph{regular}.
+Parametrize the boundary counterclockwise by arclength $s$, and an
+inward outgoing unit ray by its component $p\in(-1,1)$ along the
+positive tangent. We first record the measure and recurrence facts
+needed for the lemma. The distinction between recurrence of a phase
+point and recurrence of a position will matter.
+
+\subsection{Invariant measure}
+
+The billiard map preserves $\mathrm ds\,\mathrm dp$ modulo null sets.
+Indeed, before reflection parametrize an oriented line by its direction
+angle $\theta$ and its signed projection onto the line perpendicular to
+$\omega=(\cos\theta,\sin\theta)$. For fixed direction, the two ends of
+the parallel chords induce the same projected measure. On each side of
+the body the projection is monotone and its absolute differential is
+$\abs{\omega\cdot\nu}\dd s$. The two supporting lines parallel to
+$\omega$ have zero projected measure. Integrating in $\theta$ and using
+$\abs{\mathrm dp}=\abs{\omega\cdot\nu}\dd\theta$ on each half-circle
+proves invariance under passage to the other end; reflection preserves
+$p$. This argument discards singular contacts at either end since the
+nonregular boundary points have zero arclength.
+
+For any fixed finite number of iterates we may therefore discard all
+singular contacts, grazing directions and normal incidences. We may
+also require the lifted tangent angle to have a finite derivative at
+each contact. Indeed a one-sided choice of this angle is locally
+monotone, and is differentiable almost everywhere.
+
+\subsection{Three-periodic phase points}
+
+\begin{lemma}\label{lem:triangle}
+The phase points fixed by the third iterate have measure zero.
+\end{lemma}
+\begin{proof}
+We give the triangular-orbit curvature argument of Rychlik and
+Wojtkowski \cite{R,W} in a form that does not require a smooth boundary
+neighborhood. Suppose the fixed set has positive measure. At almost
+every point of it the regularity conditions just stated hold and the
+point is a Lebesgue density point of the set in $(s_0,p_0)$.
+
+Use local real lifts of the arclengths and write $q(s)$ for the
+boundary parametrization. The next two impact parameters $s_1,s_2$
+have first-order expansions at the chosen point along regular nearby
+configurations. To see this, a transverse intersection is continuous:
+points of its ray just before the impact are interior, and those just
+after it exterior. In the equation
+\[
+       \det\bigl(q(s_{j+1})-q(s_j),\omega_j\bigr)=0
+\]
+the coefficient of the change in $s_{j+1}$ has modulus $r_{j+1}>0$.
+The outgoing direction at $s_0$ has a first-order expansion by
+differentiability of the tangent angle there. In the expanded equation
+one first absorbs the $o(\abs{\Delta s_1})$ term, bounding the change of
+$s_1$ linearly in the initial increment, and then solves for its
+differential. Reflection and differentiability of the tangent angle at
+$s_1$ now give the expansion of $\omega_1$ and hence that of $s_2$.
+In particular
+\[
+       \left|\frac{\partial s_1}{\partial p_0}\right|
+             =\frac{\abs{q_1-q_0}}{r_0r_1}>0,
+\]
+since the initial direction changes at speed $1/r_0$ with $p_0$.
+
+Let $F(s_0,s_1,s_2)$ be the triangle perimeter. Its three partial
+derivatives vanish on periodic triples by reflection. At the chosen
+triple these derivatives have a first-order expansion with symmetric
+matrix $M$, obtained by differentiating the chord lengths using the
+tangents and their derivatives there. Consequently
+\[
+                M\,D_{(s_0,p_0)}(s_0,s_1,s_2)=0 .
+\]
+Indeed a nonzero linear term cannot vanish to first order on a set of
+density one: it is bounded below in modulus by a positive multiple of
+the increment on an open cone. The right factor has rank two, so
+$\operatorname{rank}M\le1$.
+
+Write $a=\abs{q_0-q_1}$, $b=\abs{q_0-q_2}$ and $e=\abs{q_1-q_2}$,
+and let $\kappa_0$ be the derivative of the tangent angle at $s_0$.
+Then
+\[
+  M_{00}=r_0^2(1/a+1/b)-2\kappa_0r_0,\qquad
+  M_{ij}=\frac{r_i r_j}{\abs{q_i-q_j}}\quad(i\ne j).
+\]
+Indeed the Hessian of the Euclidean norm at a chord is the perpendicular
+projection divided by the chord length. For a mixed derivative the two
+tangent projections perpendicular to the directed chord have opposite
+signs, canceling the sign from differentiation at opposite ends. On the
+diagonal each inward curvature term contributes $-\kappa_0r_0$.
+Substituting in $M_{00}=M_{01}M_{02}/M_{12}$ yields
+\begin{equation}\label{eq:curvature}
+   2\kappa_0=\frac{r_0(a+b-e)}{ab},\qquad
+   \kappa_0F=2r_0^3 .
+\end{equation}
+For the second identity, the interior angle at $q_0$ is $\pi-2\alpha_0$,
+so $(a+b)^2-e^2=4ab r_0^2$.
+
+By Fubini we may choose such a point accumulated, at fixed $s_0$, by
+other points satisfying \eqref{eq:curvature}. Along this sequence the
+difference quotient of $F$ with respect to $p_0$ tends to zero by
+stationarity and the expansions above. But $\kappa_0$ is fixed, and the
+derivative of $2(1-p_0^2)^{3/2}$ is nonzero since $0<\abs{p_0}<1$.
+This contradicts \eqref{eq:curvature}.
+\end{proof}
+
+\subsection{Two overlapping windows}
+
+\begin{proof}[Proof of Lemma~\ref{lem:geometry}]
+Normalize the invariant measure to be a probability. For five successive
+contacts put
+\[
+ S_0=\sum_{i=0}^3\alpha_i,\qquad S_1=\sum_{i=1}^4\alpha_i .
+\]
+Since $\int_0^1\arccos p\dd p=1$, the mean of $S_0+S_1$ is $8$.
+In a window of four contacts only the endpoints can coincide: a
+two-step return would force normal incidence. If the endpoints agree,
+the three chords form a triangle. Write $\theta$ for its interior angle
+at the return point. The two middle incidence angles sum to
+$(\pi+\theta)/2$ by the triangle angle sum. The two endpoint angles
+sum to at most $\pi-\theta$: the segments from that point lie in the
+same tangent half-plane and are separated by $\theta$. Thus a returning
+window has sum at most $3\pi/2$.
+
+The two windows cannot both return outside the null set of
+Lemma~\ref{lem:triangle}, since $q_0=q_3$ and $q_1=q_4$ would repeat
+the outgoing phase point. If every nonreturning window had sum at most
+$\pi$, then $S_0+S_1\le5\pi/2<8$ almost everywhere. The contradiction
+gives a nonreturning window with the required strict inequality.
+\end{proof}
+
+\section{Restriction and synthesis on small-slope graphs}\label{sec:graphs}
+
+In physical coordinates at frequency one write
+\[
+  \omega=\omega(\theta)=(\cos\theta,\sin\theta),\qquad
+  W_a(x)=\frac{1}{\sqrt{2\pi}}\int_0^{2\pi}
+                        e^{\ii x\cdot\omega}a(\theta)\dd\theta .
+\]
+We use ordinary $\mathrm d\theta$ in the density norm. In orthonormal
+coordinates let $\gamma(s)=(s,f(s))$ on an interval $I$, with $f$
+Lipschitz and $\abs{f'}\le\delta$ almost everywhere. Here $s$ denotes
+the coordinate on the tangent line, \emph{not} arclength. Fix a central
+direction $\omega_*=(p,\pm r)$, $r=\sqrt{1-p^2}>0$. Constants may
+depend on this direction, but not on the length or position of the graph.
+
+\begin{lemma}[Restriction]\label{lem:restriction}
+For a sufficiently small fixed cone about $\omega_*$ and sufficiently
+small $\delta$, every density supported in that cone satisfies
+\begin{equation}\label{eq:restriction}
+           \norm{W_a\circ\gamma}_{L^2(I)}\le C\norm a_2 .
+\end{equation}
+The same estimate holds for first derivatives. If the actual angular
+radius is $\beta$ within that cone, then
+\[
+  \norm{(\nabla W_a-\ii\omega_* W_a)\circ\gamma}_{L^2(I)}
+                   \le C\beta\norm a_2 .
+\]
+The errors in replacing the projected trace derivative by $\ii p W_a$
+and the outward normal derivative by its central value $\pm\ii rW_a$
+are at most $C(\beta+\delta)\norm a_2$ in $L^2(I)$, with the normal
+sign taken relative to the outward direction.
+\end{lemma}
+\begin{proof}
+Insert a smooth angular cutoff equal to one on the fixed cone and
+supported on one branch with $\abs{\sin\theta}\ge r/2$. The restriction
+operator times its adjoint has kernel an angular integral, up to a
+constant, with phase
+\[
+       (s-u)\cos\theta+(f(s)-f(u))\sin\theta .
+\]
+For $\delta<r/4$ the absolute angular derivative is at least
+$r\abs{s-u}/4$, and all higher derivatives are $O(\abs{s-u})$.
+Repeated integration by parts in angle bounds the kernel by
+$C_N(1+\abs{s-u})^{-N}$ for every $N$. Schur's test proves
+\eqref{eq:restriction}. Keeping the cutoff fixed as $\beta$ shrinks,
+apply the estimate to the densities $\ii\omega a$ and
+$\ii(\omega-\omega_*)a$. The chain rule and the $O(\delta)$ change of
+normal give the last assertions.
+\end{proof}
+
+\begin{lemma}[Synthesis]\label{lem:synthesis}
+In any sufficiently small cone about $\omega_*$ choose a smooth real
+cutoff $0\le\chi\le1$, supported in the cone and equal to one near its
+center. For compactly supported $g\in H^1_0(I)$ put
+\begin{equation}\label{eq:density}
+ a_g(\theta)=\frac{r\chi(\theta)}{\sqrt{2\pi}}
+          \int_I e^{-\ii\gamma(u)\cdot\omega}g(u)\dd u .
+\end{equation}
+Then $\norm{a_g}_2\le C\norm g_2$, with $C$ independent of the aperture,
+and
+\begin{equation}\label{eq:synthesis}
+ \norm{W_{a_g}\circ\gamma-g}_{L^2(I)}
+ \le C_\chi\bigl(\delta\norm g_2+\norm{g'-\ii p g}_2\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The density bound is dual to \eqref{eq:restriction}. The operator on
+the graph has kernel $r/(2\pi)$ times the angular integral in the
+preceding proof with amplitude $\chi$. Interpolate from $0$ to $f$ by
+replacing $f$ by $\tau f$, $0\le\tau\le1$. Differentiation in $\tau$
+inserts $\ii(f(s)-f(u))\sin\theta$. The same nonstationarity bounds the
+difference of the graph and flat kernels pointwise by
+\[
+            C_{N,\chi}\delta\abs{s-u}(1+\abs{s-u})^{-N}.
+\]
+The operator norm of the difference is $O_\chi(\delta)$.
+
+Extend $g$ by zero to the line. In the coordinate $\xi=\cos\theta$ on
+the selected branch the flat Fourier multiplier is
+\[
+          m(\xi)=\frac{r\chi(\theta(\xi))}{\sqrt{1-\xi^2}},
+\]
+extended by zero off the cutoff. This smooth multiplier satisfies
+$m(p)=1$ and $\abs{m(\xi)-1}\le C_\chi\abs{\xi-p}$ on $\R$.
+Plancherel proves \eqref{eq:synthesis}. No height bound or second
+derivative of $f$ enters either estimate.
+\end{proof}
+
+\begin{lemma}[Localization]\label{lem:localization}
+Let $\chi$ be a smooth angular cutoff. If
+$\abs{(x-y)\cdot\omega'(\theta)}\ge c\abs{x-y}$ throughout its support
+for some $c>0$, then
+\[
+ \int e^{\ii(x-y)\cdot\omega(\theta)}\chi(\theta)\dd\theta
+             =O_{N,\chi,c}\bigl((1+\abs{x-y})^{-N}\bigr)
+\]
+for every $N$, with the same bound for first derivatives in $x$.
+\end{lemma}
+\begin{proof}
+For $\abs{x-y}\ge1$ integrate by parts repeatedly using
+$(\ii(x-y)\cdot\omega')^{-1}\partial_\theta$ on the exponential.
+Differentiation in $x$ changes only the smooth amplitude. For smaller
+distances the absolute integral suffices.
+\end{proof}
+
+In \eqref{eq:density} we apply this estimate \emph{before} integrating
+in $u$. In particular, localization will not require differentiating
+either the graph data or a rapidly oscillating density.
+
+\section{A positive space from one configuration}\label{sec:construction}
+
+Consider a sequence of convex domains at energy one, with origins $o$
+and scales $R\to\infty$. The origin and domain may vary along the
+sequence. Call $(x-o)/R$ the normalized coordinates and $x$ the physical
+coordinates. We use two alternatives for the normalized closures:
+\begin{enumerate}
+\item They converge in Hausdorff distance to a compact convex body with
+interior.
+\item They lie in a fixed horizontal band and converge locally to the
+closed strip $0\le y\le1$, in the sense of uniform convergence of the
+lower and upper graphs on every compact horizontal interval.
+\end{enumerate}
+In either limit fix three successive chords as in
+Section~\ref{sec:reflection}, with four distinct contacts, angles in
+$(0,\pi/2)$ and sum greater than $\pi$. In the strip all directions
+have nonzero vertical component. We keep the notation $q_i,\omega_j$
+for the limiting contacts and chord directions, and fix a unit vector
+$z$ given by Lemma~\ref{lem:angle}.
+
+\begin{proposition}[Local positive space]\label{prop:local}
+For all sufficiently large $R$ there is a space of angular densities
+$a$ of dimension at least $c_*R$ and a linear map $a\mapsto w(a)$ into
+entire Helmholtz solutions such that
+\begin{equation}\label{eq:positive}
+                       Q(w(a))\ge c_*\norm a_2^2 .
+\end{equation}
+Here $c_*>0$ may depend on the limiting configuration. In the strip
+case the spaces can be combined at separated origins as in
+Section~\ref{sec:long}.
+\end{proposition}
+
+We prove the proposition in four steps. The parameter $a$ will be the
+density of the middle wave. The two outer waves will depend linearly
+on its traces at the intermediate contacts.
+
+\subsection{Patches, sources and apertures}\label{subsec:patches}
+
+First work in normalized coordinates. Near a regular contact the
+approximating boundaries are graphs over the limiting tangent with
+arbitrarily small Lipschitz constant, provided the patch is sufficiently
+small and $R$ sufficiently large. Indeed, all supporting normals near
+the contact must approach its unique normal as the patch shrinks and
+$R$ grows. Otherwise a limit of supporting lines gives a different
+support there. In tangent coordinates a short horizontal segment at a
+fixed small inward height is interior, while a parallel segment below
+the support is exterior. For the first assertion one may take a small
+inward step in the normal direction, which is strictly inside the
+tangent half-plane and hence inside the body for a sufficiently short
+step, and then shorten the horizontal segment. Both inclusions persist
+by convergence of the convex bodies, as is seen by separating any
+contrary sequence by supporting lines. Vertical sections now give the
+graph, with slopes bounded by the normal estimate. A smaller interval
+admits an inward vertical collar of fixed positive normalized depth.
+Choose disjoint neighborhoods and collars at the four points.
+
+Fix an error target $\eta>0$. In this section $O(\eta)$ has a constant
+depending only on the fixed configuration and central directions,
+\emph{not} on derivatives of cutoffs. The terms $o(1)$ tend to zero
+with $R$ after all choices have been fixed and may depend on those
+choices. Both estimates will be uniform on the unit sphere of the
+parameter space. The following order separates the aperture-independent
+constant of \eqref{eq:restriction} from $C_\chi$ in \eqref{eq:synthesis}.
+
+\begin{enumerate}
+\item Choose graph patches at the four points with slopes at most
+$\eta$, small enough for Lemma~\ref{lem:restriction}. Take smooth
+ambient cutoffs $0\le\psi_i\le1$ supported strictly inside these boxes
+and equal to one on smaller neighborhoods of $q_i$. With
+$m=(q_1+q_2)/2$, arrange from the outset that the line through $m$
+perpendicular to $\omega_1$ separates the two inner patches.
+
+\item Choose angular cutoffs $\chi_0,\chi_2$ as in
+Lemma~\ref{lem:synthesis} for the outer chords, of radii at most $\eta$,
+and small source neighborhoods at $q_1,q_2$, respectively. Require that
+every line from the corresponding source in the cone about $\omega_j$
+meet the boundary only strictly inside the regions where $\psi_j$ or
+$\psi_{j+1}$ equals one. This holds with a margin: the central line
+meets the limiting boundary exactly at its two transverse ends. On the
+compact complement of smaller open endpoint neighborhoods the
+perpendicular distance to this line has a positive minimum. This persists
+under small changes of direction and source and for the approximating
+bodies. In the strip it suffices to check a fixed compact set, since
+the band has bounded height and the vertical directional component is
+bounded away from zero.
+
+\item With the two $C_{\chi_j}$ now fixed, shrink the inner source
+neighborhoods to graph intervals $I_1,I_2$ with slopes at most
+$\delta\le\eta$. Choose $\delta$ so that $C_{\chi_j}C\delta\le\eta$
+for the fixed restriction constants needed below. Each interval lies
+on the graph where $\psi_i=1$. Take smooth cutoffs $0\le\rho_i\le1$
+in the projected coordinate, supported strictly inside $I_i$ and equal
+to one near $q_i$. Their supports can be arbitrarily small compared
+with the intervals, leaving a positive buffer at either end.
+
+\item Choose a short source segment through $m$ perpendicular to
+$\omega_1$ and strictly inside the limiting body. Choose a cone of
+radius $\beta$ about $\omega_1$ with $\beta\le\eta$ and
+$C_{\chi_j}C\beta\le\eta$. Require that the lines from the segment
+in this cone meet the boundary strictly where $\rho_1$ and $\rho_2$
+are one at their respective ends. The same compact separation argument
+allows both requirements.
+\end{enumerate}
+
+The geometric conditions hold with room to spare; impose the slope
+bounds first with a factor of two to spare. In particular there is no
+need to narrow the outer cones after reducing the slopes on $I_i$.
+For an outer line based in $\operatorname{supp}\rho_i$, separation from
+the boundary outside $I_i$ near that source follows directly from
+transversality. Secants of the larger small-slope graph are nearly
+tangential and the buffer bounds their normalized lengths below. Take
+the initial endpoint neighborhoods strictly inside the larger graphs:
+within the source-end neighborhood use this secant argument, and outside
+the endpoint neighborhoods use compact separation. All these separations
+persist on the physical collar of thickness one outside the relevant
+cutoff regions, since its normalized thickness is $1/R$.
+
+\subsection{The middle wave and its flux}\label{subsec:middle}
+
+Return to physical coordinates, translating by $o$ and scaling all
+patches, intervals and spatial cutoffs by $R$. We retain their names;
+spatial cutoff derivatives are now $O(R^{-1})$. Let $e$ be a unit
+vector perpendicular to $\omega_1$ and $A_0$ a nonzero smooth angular
+cutoff supported in the middle cone. There $\xi=e\cdot\omega(\theta)$
+is a smooth coordinate with absolute Jacobian bounded above and below.
+For fixed large spacing $\ell$ and fixed small $b>0$, set
+\begin{equation}\label{eq:middle}
+  a(\theta)=A_0(\theta)e^{-\ii(o+Rm)\cdot\omega(\theta)}
+       \sum_{\substack{n\in\Z\\ \abs{n\ell}\le bR}}
+                  u_n e^{-\ii n\ell\xi} .
+\end{equation}
+Choose $b$ so that the points $o+Rm+n\ell e$ remain on the prescribed
+segment. The norm of $a$ is equivalent to $\norm u_{\ell^2}$ uniformly
+in $R$: choose $\ell$ so that an interval where $\abs{A_0}$ is bounded
+below contains a whole period $2\pi/\ell$ in $\xi$. Finitely many
+periods cover its support. Fourier orthogonality on a period gives both
+bounds. In particular the dimension is $2\lfloor bR/\ell\rfloor+1
+\gtrsim R$.
+
+Normalize $\norm a_2=1$ and put $w_1=W_a$. Outside the smaller contact
+regions where $\rho_i=1$, the boundary value and gradient are
+$O_N(R^{-N})$ for every $N$. Indeed the separations in
+Section~\ref{subsec:patches} give the hypothesis of
+Lemma~\ref{lem:localization} term by term in \eqref{eq:middle}, with
+distance at least a fixed multiple of $R$. Increasing the number of
+integrations by parts absorbs $\sum_n\abs{u_n}=O(\sqrt R)$. The same
+bounds hold in the unit collar outside the corresponding ambient
+neighborhoods. In the strip they hold with the additional factor
+\[
+                        (1+\abs{x-o}/R)^{-N},
+\]
+since at large horizontal distance the band and the nonzero vertical
+component give perpendicular separation comparable to $\abs{x-o}$.
+These are localization assertions on the boundary and its collar, not
+in the interior along a chord.
+
+Consider the current $\mathcal J(w)=\Imag(\overline w\,\nabla w)$.
+Its flux through the full line $x=o+Rm+se$, oriented by the normal
+$\omega_1$, is
+\[
+  \int_{\R}\mathcal J(w_1)(o+Rm+se)\cdot\omega_1\dd s
+    =\int\frac{\omega\cdot\omega_1}{\abs{\mathrm d\xi/\mathrm d\theta}}
+                      \abs{a(\theta)}^2\dd\theta=1.
+\]
+The first equality is Plancherel in $\xi$; the Jacobian equals
+$\omega\cdot\omega_1$ on this cone. The part outside the body is
+$O_N(R^{-N})$ for every $N$. Indeed all sources on the line are a fixed
+normalized distance inside, and a displacement along $e$ is uniformly
+transverse to the cone, so the same integration by parts gives an
+integrable tail there.
+
+Since $\operatorname{div}\mathcal J(w_1)=0$, apply the divergence
+theorem to the two halves of $\Om$. The signed outward flux at contact
+$1$ is $-1+o(1)$ and at contact $2$ it is $1+o(1)$. Inserting
+$\psi_i^2$ does not change these estimates by localization. On each
+graph $\gamma_i$ we have $\mathrm d\sigma=(1+O(\eta^2))\dd s$, with
+$\mathrm ds$ the physical projected measure. Thus the normal derivative
+estimate of Lemma~\ref{lem:restriction} gives
+\begin{equation}\label{eq:fluxnorm}
+      r_i\norm{(\psi_i w_1)\circ\gamma_i}_{L^2(\mathrm ds)}^2
+                          =1+O(\eta)+o(1),\qquad i=1,2 .
+\end{equation}
+Here and below graph norms are taken in the projected coordinate.
+
+\subsection{The two neighboring waves}\label{subsec:outer}
+
+At $i=1$ synthesize wave $j=0$, and at $i=2$ wave $j=2$. In each case
+apply \eqref{eq:density} on $I_i$ with direction $\omega_j$, cutoff
+$\chi_j$ and data
+\[
+          g=\rho_i(w_1\circ\gamma_i).
+\]
+Specular reflection in the \emph{limiting} configuration gives exactly
+the same central tangential frequency $p_i$ for the two directions.
+By Lemma~\ref{lem:restriction},
+\[
+   \norm g_2\le C,\qquad
+   \norm{g'-\ii p_i g}_2\le C(\beta+\delta)+O(R^{-1}) .
+\]
+Thus $w_j=W_{a_g}$ has density norm at most $C$ independently of the
+small apertures. By the order of choices and \eqref{eq:synthesis}, its
+trace on $I_i$ differs from $g$ by $O(\eta)+o(1)$ in $L^2$.
+
+On the rest of the inner patch the outer wave and its gradient are
+negligible. Apply Lemma~\ref{lem:localization} to the angular kernel of
+\eqref{eq:density}, using the separation near the source and
+$\norm g_1\le C\sqrt R$. The same argument gives $O_N(R^{-N})$ bounds
+on the boundary and its unit collar outside the two regions where the
+corresponding $\psi$'s are one, with the additional strip decay as
+before. Since the middle trace is negligible where $\rho_i\ne1$ on
+this patch, it follows that
+\begin{equation}\label{eq:match}
+       \norm{\bigl(\psi_i(w_j-w_1)\bigr)\circ\gamma_i}_2
+                       \le C\eta+o(1) .
+\end{equation}
+The total outward flux of $\mathcal J(w_j)$ is zero. Its two endpoint
+contributions have opposite signs and, up to $O(\eta)+o(1)$, absolute
+values equal to the respective $r$ times the squared projected trace
+norms. This follows again from Lemma~\ref{lem:restriction}. Hence
+\eqref{eq:fluxnorm} and \eqref{eq:match} give the normalization
+\eqref{eq:fluxnorm} also at contact $0$ for $w_0$ and at $3$ for $w_2$.
+
+\subsection{The gain and the extension cost}\label{subsec:cost}
+
+Put $w=\sum_{j=0}^2 z_jw_j$. Let $F_i$ be the cutoff trace of $w_1$ at
+the two inner contacts, of $w_0$ at $0$ and of $w_2$ at $3$. More
+precisely the cutoff trace of a wave $u$ is $(\psi_i u)\circ\gamma_i$.
+Let $B_i$ be the sum of the actual cutoff traces of the incident waves
+with their coefficients, and $C_i$ the analogous sum with each wave
+replaced by its outward normal derivative. Thus the cutoff in $C_i$
+multiplies the derivative; it is not differentiated. In the following
+display each $\mathcal E$ denotes a possibly different error of
+$L^2$ norm at most $O(\eta)+o(1)$:
+\begin{equation}\label{eq:traces}
+ \begin{aligned}
+     r_i\norm{F_i}_2^2&=1+O(\eta)+o(1),\\
+     B_i&=(z_{i-1}+z_i)F_i+\mathcal E,\\
+     C_i&=\ii r_i(z_{i-1}-z_i)F_i+\mathcal E,\\
+     B_i'&=\ii p_i B_i+\mathcal E,\qquad F_i'=\ii p_iF_i+\mathcal E .
+ \end{aligned}
+\end{equation}
+These estimates follow from Lemma~\ref{lem:restriction},
+\eqref{eq:fluxnorm}, \eqref{eq:match} and the spatial cutoff derivative
+bounds. All trace norms are bounded independently of the small apertures.
+Disjointness, localization and the arclength distortion give
+\begin{equation}\label{eq:flux}
+   \Real\int_{\bd}\overline w\,\partial_\nu w\dd\sigma
+     =\sum_{i=0}^3 2\Real(\ii z_{i-1}\overline{z_i})+O(\eta)+o(1).
+\end{equation}
+Indeed the real part of
+$\ii(z_{i-1}-z_i)\overline{(z_{i-1}+z_i)}$ is precisely the displayed
+cross term.
+
+To bound the cost of the harmonic extension from above, take coordinates
+$(s,f(s)+y)$ with second axis pointing inward at the limiting contact.
+On the available vertical collar extend $B_i$ by
+\[
+          B_i(s)e^{-\abs{p_i}y}\zeta_i(y/R),\qquad y\ge0,
+\]
+where $\zeta_i$ is smooth, one near zero and supported before the end of
+the normalized collar. Extend by zero elsewhere in $\Om$. The change of
+variables has unit Jacobian and changes the energy by a relative
+$O(\eta)$, since $\abs{f'}\le\eta$. As $p_i\ne0$, truncation costs
+$o(1)$ by exponential decay. By \eqref{eq:traces} the flat energy is
+\begin{equation}\label{eq:cost}
+   \frac{\norm{B_i'}_2^2+p_i^2\norm{B_i}_2^2}{2\abs{p_i}}+o(1)
+     =h_i\abs{z_{i-1}+z_i}^2+O(\eta)+o(1) .
+\end{equation}
+The four supports are disjoint.
+
+Extend the remaining trace by the function
+\begin{equation}\label{eq:tail}
+  \zeta\bigl(\dist(x,\bd)\bigr)
+        \sum_{j=0}^2 z_j(1-\psi_j-\psi_{j+1})w_j(x),
+\end{equation}
+with $\zeta$ smooth, equal to one at zero and vanishing beyond distance
+one. This costs $o(1)$ in $H^1$ norm by the collar estimates and the
+Lipschitz property of distance. Indeed, in the compact-limit case the
+area is $O(R^2)$ and the boundary length $O(R)$. In the strip, integrate
+the extra decay over successive boxes of size $R$, each of area $O(R^2)$
+and containing boundary length $O(R)$. For the latter bound, intersect
+the closed body with a slightly larger containing disk for the box and
+use monotonicity of convex perimeter, immediate from the width formula.
+These estimates also justify discarding the value and normal derivative
+tails in \eqref{eq:flux} and in the preceding flux identities.
+
+The sum of these extensions has exactly the trace of $w$. Minimality of
+harmonic energy, \eqref{eq:flux} and \eqref{eq:cost} now give
+\[
+                     Q(w)\ge L(z)-O(\eta)-o(1) .
+\]
+First choose $\eta$ sufficiently small compared with $L(z)>0$, then take
+$R$ large. Homogeneity and the dimension estimate from \eqref{eq:middle}
+prove Proposition~\ref{prop:local}, decreasing $c_*$ if necessary.
+The spatial cutoffs occur only in the synthesis data, estimates and
+extensions. Every trial wave in \eqref{eq:boundary} is an entire
+solution of the Helmholtz equation.\hfill\qedsymbol
+
+\section{Long domains with growing transverse size}\label{sec:long}
+
+\subsection{Diameter coordinates}
+
+Place a diameter on $[0,D]\times\{0\}$. Let $f\le0\le g$ be the lower
+and upper graphs of $\clOm$ and put
+\[
+                  H=\max_{[0,D]}(g-f) .
+\]
+Here $H$ denotes a length, not a harmonic extension. The diameter
+property forces both graphs to vanish at the endpoints and the body to
+lie in $[0,D]\times[-H,H]$. The function $f$ is convex and $g$ concave.
+The section length $g-f$ dominates the tent formed by joining a maximum
+to the two endpoints. In particular
+\[
+           g(s)-f(s)\ge H/4\qquad(D/4\le s\le3D/4).
+\]
+On $[D/8,7D/8]$ the secant bounds from the ends give both graphs
+Lipschitz constant $O(H/D)$.
+
+\begin{proposition}\label{prop:long}
+Along any sequence with $H\to\infty$ and $H/D\to0$ one has
+$G(1)\gtrsim D$ for all sufficiently large members of the sequence.
+\end{proposition}
+\begin{proof}
+For $s\in[D/4,3D/4]$ take $o=(s,f(s))$ and $R=g(s)-f(s)$. The
+normalized body lies in a fixed band since $H/4\le R\le H$. On each
+fixed compact interval in the normalized horizontal coordinate its
+graphs tend uniformly to $0$ and $1$, by the slope estimates and
+$H/D\to0$. This convergence is uniform in $s$. In the limiting strip use
+\[
+                q_i=(i/\sqrt3,\ i\bmod 2),\qquad 0\le i\le3 .
+\]
+These are successive contacts with all four angles equal to $\pi/3$.
+The choices in Section~\ref{sec:construction} can thus be made once
+for all centers, with $R\asymp H$. In particular the $o(1)$ estimates
+are uniform: any sequence of centers has the same normalized strip limit.
+
+Select centers $s_m$ spaced $C_0H$ apart in the central half of the
+diameter. Choose $C_0$ large enough that the supports of the main
+boundary terms in \eqref{eq:traces} and of the extensions in
+\eqref{eq:cost} are disjoint for different centers. There are
+$\gtrsim D/H$ centers. Use independent middle densities $a_m$ and take
+the sum of the \emph{entire} waves $w^{(m)}$ produced at these centers.
+We must control the tails without imposing any upper bound on the number
+of centers in terms of $H$.
+
+For each center the boundary remainders in value and normal derivative,
+and the extension \eqref{eq:tail} and its gradient almost everywhere,
+are bounded pointwise, for each fixed $N$, by
+\[
+  C_N H^{-N}\varpi_m(x)\norm{a_m}_2,\qquad
+  \varpi_m(x)=\bigl(1+\abs{x_1-s_m}/H\bigr)^{-N}.
+\]
+Here $x_1$ is horizontal position. The remainders are what remains
+after removing the \emph{actual} cutoff traces and normal derivatives
+in \eqref{eq:traces}, not the errors in their leading approximations.
+The bounds follow from the strip localization in
+Sections~\ref{subsec:middle} and \ref{subsec:outer} by homogeneity.
+For $N\ge4$ spacing and the box estimate of Section~\ref{subsec:cost}
+give
+\[
+      \sum_m\varpi_m\le C,\qquad \int\varpi_m\dd\mu\le CH^2,
+\]
+for either area or boundary length measure $\mu$. Thus for any such
+remainders $T_m$, weighted Cauchy--Schwarz gives
+\begin{align*}
+  \int\Bigl|\sum_m T_m\Bigr|^2\dd\mu
+    &\le C_N H^{-2N}\int\Bigl(\sum_m\varpi_m\Bigr)
+                     \Bigl(\sum_m\varpi_m\norm{a_m}_2^2\Bigr)\dd\mu\\
+    &\le C_N H^{2-2N}\sum_m\norm{a_m}_2^2 .
+\end{align*}
+The summed remainder norm is therefore at most
+$C_NH^{1-N}(\sum_m\norm{a_m}_2^2)^{1/2}$. The main terms have norm
+$O((\sum_m\norm{a_m}_2^2)^{1/2})$ by disjointness and
+\eqref{eq:traces}--\eqref{eq:cost}. Their quadratic contributions add
+exactly, and all products involving remainders contribute at most
+$o(1)\sum_m\norm{a_m}_2^2$. Using the sum of the constructed extensions
+as a competitor for the harmonic energy, we obtain
+\[
+    Q\Bigl(\sum_m w^{(m)}\Bigr)\ge c'\sum_m\norm{a_m}_2^2
+\]
+with $c'>0$ for large $H$. The parameter dimension is bounded below
+by a constant times $(D/H)H=D$. Proposition~\ref{prop:index} concludes
+the proof.
+\end{proof}
+
+\section{Bounded transverse size}\label{sec:bounded}
+
+Suppose now that $D\to\infty$, $H\le M<\infty$ and $b(1)\ge1$.
+Constants and little-oh estimates in this section may depend on $M$.
+We first give the transverse estimate used also in
+Corollary~\ref{cor:strip}.
+
+\begin{lemma}[Transverse bound]\label{lem:transverse}
+If the lengths of all sections parallel to a fixed direction are at most
+$H$, then $\Lambda_1\ge2\pi^2/H^2$. In particular, in the present regime
+\begin{equation}\label{eq:height}
+          \Lambda_1\ge\frac{2\pi^2}{H^2},\qquad H\ge\sqrt2\,\pi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the sections vertical. For $u\in C_c^\infty(\Om)$, integration by
+parts gives
+\[
+  \norm{\Delta u}_2^2=\norm{u_{xx}}_2^2+2\norm{u_{xy}}_2^2+\norm{u_{yy}}_2^2 .
+\]
+On each section apply Dirichlet Poincaré to $u_x$, and periodic mean-zero
+Poincaré to $u_y$, whose endpoint values are both zero and whose integral
+vanishes. The first frequencies on an interval of length $h$ are $\pi/h$
+and $2\pi/h$, respectively, by sine and periodic Fourier expansion. Hence
+\[
+  \norm{u_{xy}}_2^2\ge(\pi/H)^2\norm{u_x}_2^2,\qquad
+  \norm{u_{yy}}_2^2\ge4(\pi/H)^2\norm{u_y}_2^2 .
+\]
+Closure gives the bound on $H^2_0(\Om)$. Since $b(1)\ge1$ implies
+$\Lambda_1\le1$, we obtain \eqref{eq:height}.
+\end{proof}
+
+\subsection{A missing interval on the periodic rectangle}
+
+For $h>0$ define
+\[
+       S_E(h)=\sum_{n\ge1}\sqrt{\bigl(E-(n\pi/h)^2\bigr)_+},
+       \qquad S_E(0)=0 .
+\]
+This function is jointly continuous for $0\le h\le2M$ and $1\le E\le2$:
+only boundedly many terms occur and all vanish for sufficiently small
+$h$. By nonpositive index we mean the largest dimension of a subspace on
+which a form is nonpositive, including its null directions.
+
+\begin{lemma}[Periodic loss]\label{lem:periodic}
+On a rectangle periodic in the horizontal variable with period $L$ and
+clamped at heights $0,h$, let $\mathcal N_E(L,h)$ be the nonpositive
+index of $\norm{\Delta u}_2^2-E\norm{\nabla u}_2^2$. There exists
+$c_M>0$ such that, for $0<h\le2M$ and $1\le E\le2$,
+\begin{equation}\label{eq:periodic}
+  \mathcal N_E(L,h)\le \frac{L}{\pi}S_E(h)+O_M(1)
+                 -c_M L\,\one_{\{h\ge5\pi/4\}} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand in horizontal Fourier modes of squared frequency
+$x=(2\pi l/L)^2$, $l\in\Z$. On a coefficient $v\in H^2_0(0,h)$ the
+form becomes
+\begin{equation}\label{eq:mode}
+   \norm{v''}_2^2+(2x-E)\norm{v'}_2^2+x(x-E)\norm v_2^2 .
+\end{equation}
+Enlarge the coefficient space to $H^2(0,h)\cap H^1_0(0,h)$ and use
+the sine basis. The diagonal entries are
+$(x+(n\pi/h)^2)(x+(n\pi/h)^2-E)$. Thus only
+$x+(n\pi/h)^2\le E$ contribute. In each active row the number of
+horizontal modes is $L\sqrt{(E-(n\pi/h)^2)_+}/\pi+O(1)$. Summing
+gives the first two terms of \eqref{eq:periodic}.
+
+When $h\ge5\pi/4$ put $a=(\pi/h)^2\le16/25$. Consider the interval
+\begin{equation}\label{eq:missing}
+               x=E-a-\tau,\qquad 0\le\tau\le a^2/4 .
+\end{equation}
+Here $0<x<E$. For clamped $v$, periodic Poincaré gives
+$\norm{v''}_2^2\ge4a\norm{v'}_2^2$, and Dirichlet Poincaré gives
+$\norm v_2^2\le\norm{v'}_2^2/a$. Since $x(x-E)<0$, a lower bound for
+\eqref{eq:mode} divided by $\norm{v'}_2^2$ for $v\ne0$ is
+\[
+   4a+2x-E+\frac{x(x-E)}{a}
+        =3a-\frac{E\tau}{a}+\frac{\tau^2}{a}>0 .
+\]
+The enlarged form has at least its first row present throughout this
+interval, whereas the clamped form has no nonpositive direction there.
+In positive horizontal frequency the interval has length
+\[
+   \sqrt{E-a}-\sqrt{E-a-a^2/4}\ge\frac{a^2}{8\sqrt2},
+\]
+bounded below in terms of $M$ since $h\le2M$. Counting lattice points
+of spacing $2\pi/L$ gives the subtraction in \eqref{eq:periodic}, with
+rounding absorbed by $O_M(1)$.
+\end{proof}
+
+\subsection{Localization without free fourth-order cuts}
+
+\begin{proposition}\label{prop:bounded}
+If $D\to\infty$, $H\le M$ and $b(1)\ge1$, then, with $c_M$ as in
+Lemma~\ref{lem:periodic},
+\begin{equation}\label{eq:bounded}
+             G(1)\ge c_M\left(1-\frac{5}{4\sqrt2}\right)D-o(D).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $J=\lceil\sqrt D\rceil$, $\ell=D/J$ and $w=\sqrt\ell$. Divide
+$[0,D]$ into $J$ intervals $I_j$ of length $\ell$. Enlarge each by $w$
+at both ends to an interval $I_j^+$ of length $L=\ell+2w$. Choose
+smooth real cutoffs $\theta_j$ supported strictly inside $I_j^+$ with
+bounded overlap and
+\[
+  \sum_j\theta_j^2=1\quad\text{on }[0,D],\qquad
+  \abs{\theta_j'}\le C/w,\qquad \abs{\theta_j''}\le C/w^2 .
+\]
+For instance, within distance $w/2$ of each division point, interpolate
+between neighboring weights by the cosine and sine of a smooth step
+from $0$ to $\pi/2$. Cut off beyond the two exterior ends.
+
+With extrema on enlarged intervals taken after intersection with
+$[0,D]$, put
+\[
+   h_j^+=\sup_{I_j^+}g-\inf_{I_j^+}f,\qquad
+   h_j^-=\bigl(\inf_{I_j}g-\sup_{I_j}f\bigr)_+ .
+\]
+Extend $u\in H^2_0(\Om)$ by zero and map it to the tuple
+$(\theta_j u)_j$ on the enclosing rectangles of heights $h_j^+$ and
+periods $L$. These functions are admissible for Lemma~\ref{lem:periodic}:
+test-function approximation preserves clamping at the horizontal sides,
+and the cutoffs vanish near the periodic seam. The map is injective by
+the sum of squares identity.
+
+On the nonpositive clamped spectral space at energy one,
+$\norm{\Delta u}_2\le\norm{\nabla u}_2$ and
+$\norm u_2\le M\norm{\nabla u}_2/\pi$ by the section bound for
+Dirichlet functions. Expand
+$\Delta(\theta_j u)=\theta_j\Delta u+2\theta_j'u_x+\theta_j''u$.
+The triangle inequality in the direct sum and bounded overlap give
+\[
+ \left(\sum_j\norm{\Delta(\theta_j u)}_2^2\right)^{1/2}
+        \le(1+C_M/w)\norm{\nabla u}_2,\qquad
+ \sum_j\norm{\nabla(\theta_j u)}_2^2\ge\norm{\nabla u}_2^2 .
+\]
+For the second inequality the cross term cancels since
+$\sum_j\theta_j\theta_j'=0$. The image is therefore nonpositive for
+the direct sum at energy $E=(1+C_M/w)^2\to1$. In particular $E\le2$
+for large $D$, and \eqref{eq:periodic} gives
+\[
+  b(1)\le\sum_j\frac{L}{\pi}S_E(h_j^+)+O_M(J)
+                 -c_M L\sum_j\one_{\{h_j^+\ge5\pi/4\}} .
+\]
+In contrast, Dirichlet inclusion of the disjoint inscribed rectangles
+of lengths $\ell$ and heights $h_j^-$ gives
+\[
+  d(1)\ge\sum_j\frac{\ell}{\pi}S_1(h_j^-)-O_M(J).
+\]
+Here we count positive longitudinal integers \emph{strictly} below
+threshold in each active row. Empty rectangles contribute zero.
+
+The two main sums differ by $o(D)$. Indeed
+\[
+  \sum_j(h_j^+-h_j^-)\le
+  \sum_j\bigl(\operatorname{osc}_{I_j^+}g+
+                  \operatorname{osc}_{I_j^+}f\bigr)\le CM,
+\]
+by bounded overlap and total variation at most $2M$ for each graph.
+For fixed $\epsilon>0$ at most $O_M(1/\epsilon)$ intervals have height
+difference greater than $\epsilon$; their total contribution is
+$O_M(L/\epsilon)=o(D)$. On the others use uniform continuity of
+$S_E(h)$ and $E\to1$, and then send $\epsilon$ to zero. The change
+of length adds only $O_M(Jw)=o(D)$, and $J=o(D)$ as well.
+
+Finally, the tent under $g-f$ has height $H\ge\sqrt2\,\pi$ by
+\eqref{eq:height}. Thus $g-f\ge5\pi/4$ on a set of length at least
+$(1-5/(4\sqrt2))D$. Every interval $I_j$ meeting this set has
+$h_j^+\ge5\pi/4$, so the sum of their enlarged lengths is at least
+that large. The subtraction in \eqref{eq:periodic} proves
+\eqref{eq:bounded}.
+\end{proof}
+
+\section{Uniformity over the convex class}\label{sec:uniformity}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If \eqref{eq:perimeter} failed, taking successively $c=1/n$ and
+$R_0=n$ and scaling to energy one would give a sequence with
+\[
+       b(1)\ge1,\qquad P\longrightarrow\infty,\qquad
+                         G(1)/P\longrightarrow0 .
+\]
+Here we used $G(1)\ge0$ from Proposition~\ref{prop:index}. Since
+$2D\le P\le\pi D$, we have $D\to\infty$ and $G(1)/D\to0$. In the
+diameter coordinates of Section~\ref{sec:long} pass to a subsequence
+on which $H/D$ converges.
+
+If the limit is positive, divide the closures by $D$. In the resulting
+fixed box a subsequence converges in Hausdorff distance to a compact
+convex set. Indeed the support functions on the unit circle are uniformly
+bounded and equicontinuous, and uniform distance of support functions
+equals Hausdorff distance by separation. The limit contains the unit
+diameter and a point off its line, since at least one extremal height
+has magnitude at least $H/2$ before division. It has interior. Apply
+Lemma~\ref{lem:geometry} to this one limit and then
+Proposition~\ref{prop:local} with $R=D$. By \eqref{eq:index} we have
+$G(1)\ge c_*D$ on the subsequence for all sufficiently large $D$, a
+contradiction.
+
+If $H/D\to0$, pass further to a subsequence with either $H\to\infty$
+or $H\le M$ for some finite $M$. In the former case
+Proposition~\ref{prop:long} contradicts $G(1)/D\to0$. In the latter
+case \eqref{eq:bounded} gives the same contradiction since
+$1-5/(4\sqrt2)>0$.
+
+This proves \eqref{eq:perimeter}; the remaining assertions follow as in
+Section~\ref{sec:comparison}. The local constants need only be positive
+for the chosen limit: a sequence tending to zero cannot have a subsequence
+bounded away from zero. It is this use of compactness that makes the
+uniform constants non-effective.
+\end{proof}
+
+\begin{remark}[Numerical checks]
+Independent numerical consistency checks on the disk and square are
+provided by \mbox{\nolinkurl{verify/check_models.py}} and
+\mbox{\nolinkurl{verify/check_waves.py}}. Neither script nor its output
+is used in any step of the proof.
+\end{remark}
+
+\clearpage
+\pdfbookmark[1]{Author contributions and use of AI}{contributions}
+\hyphenpenalty=10000
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{BLPS}
+\addcontentsline{toc}{section}{References}
+\raggedright
+
+\bibitem[BLPS]{BLPS}
+D.~Buoso, P.~Luzzini, L.~Provenzano and J.~Stubbe,
+\emph{On the spectral asymptotics for the buckling problem},
+\href{https://doi.org/10.1063/5.0069529}{J. Math. Phys. \textbf{62} (2021), 121501}.
+\arxiv{2104.11686}.
+
+\bibitem[F04]{F04}
+L.~Friedlander, \emph{Remarks on the membrane and buckling eigenvalues
+for planar domains},
+\href{https://doi.org/10.17323/1609-4514-2004-4-2-369-375}{Mosc. Math. J.
+\textbf{4} (2004), no.~2, 369--375}.
+
+\bibitem[F21]{F21}
+L.~Friedlander, \emph{On the paper ``The Payne conjecture for Dirichlet
+and buckling eigenvalues'', by Genquian Liu}, preprint (2021).
+\arxiv{2109.08821}.
+
+\bibitem[LP]{LP}
+M.~Levitin and I.~Polterovich, \emph{Payne's conjecture for buckling
+eigenvalues of odd index}, preprint, September 2026. \arxiv{2609.12235v2}.
+
+\bibitem[P]{P}
+L.~E.~Payne, \emph{Inequalities for eigenvalues of membranes and plates},
+\href{https://doi.org/10.1512/iumj.1955.4.54016}{J. Rational Mech. Anal.
+\textbf{4} (1955), 517--529}.
+
+\bibitem[R]{R}
+M.~Rychlik, \emph{Periodic points of the billiard ball map in a convex
+domain}, \href{https://doi.org/10.4310/jdg/1214443290}{J. Differential Geom.
+\textbf{30} (1989), 191--205}.
+
+\bibitem[W]{W}
+M.~Wojtkowski, \emph{Two applications of Jacobi fields to the billiard
+ball problem}, \href{https://doi.org/10.4310/jdg/1214455290}{J. Differential
+Geom. \textbf{40} (1994), 155--164}.
+
+\bibitem[WP1]{WP1}
+Peiwei Wu and Qian Peng, \emph{The second and fourth Payne comparisons
+on planar convex domains}, Zenodo, December 2026.
+\doi{10.5281/zenodo.25319643}.
+
+\bibitem[WP2]{WP2}
+Peiwei Wu and Qian Peng, \emph{A uniform perimeter deficit for the
+Dirichlet counting function on planar convex domains}, Zenodo, December 2026.
+\doi{10.5281/zenodo.25319549}.
+
+\end{thebibliography}
+\end{document}

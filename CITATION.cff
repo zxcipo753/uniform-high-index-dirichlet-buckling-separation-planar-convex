@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript using the preferred citation below."
+title: "A Uniform High-Index Dirichlet--Buckling Separation for Planar Convex Domains"
+authors:
+  - given-names: Peiwei
+    family-names: Wu
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - given-names: Qian
+    family-names: Peng
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/zxcipo753/uniform-high-index-dirichlet-buckling-separation-planar-convex"
+keywords:
+  - spectral geometry
+  - Dirichlet Laplacian
+  - buckling eigenvalues
+  - planar convex domains
+  - Payne's conjecture
+preferred-citation:
+  type: unpublished
+  title: "A Uniform High-Index Dirichlet--Buckling Separation for Planar Convex Domains"
+  authors:
+    - given-names: Peiwei
+      family-names: Wu
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - given-names: Qian
+      family-names: Peng
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12
+  date-published: "2026-12-17"
+  version: "1.0.0"
+  url: "https://github.com/zxcipo753/uniform-high-index-dirichlet-buckling-separation-planar-convex"
