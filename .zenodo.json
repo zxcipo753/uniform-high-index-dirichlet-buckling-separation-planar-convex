@@ -15,7 +15,7 @@
     }
   ],
   "description": "<p>For a bounded open convex domain in the plane with perimeter P, let d(t) count Dirichlet Laplacian eigenvalues strictly below t and b(t) count clamped buckling eigenvalues at most t. We prove that d(t) − b(t) ≥ cP√t whenever b(t) ≥ 1 and P√t ≥ R₀, with absolute positive constants. Consequently, for every sufficiently large k, the kth buckling eigenvalue strictly exceeds the Dirichlet eigenvalue of index k + ⌈a√k⌉. The constants and threshold are independent of the domain and non-effective. The order √k is sharp on the disk. Sufficiently elongated convex domains admit a strict shift by one at every index.</p><p>An exact positive-index formula for Helmholtz waves accounts for common eigenvalues. Three successive billiard chords in a limiting convex body yield a positive subspace whose dimension grows linearly with the spatial scale. For domains of bounded transverse size in wavelength units, a missing interval of longitudinal frequencies on periodic rectangles gives the separation.</p>",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "publication_date": "2026-12-17",
   "license": "MIT",
   "access_right": "open",

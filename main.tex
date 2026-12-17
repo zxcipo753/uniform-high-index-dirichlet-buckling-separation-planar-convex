@@ -103,8 +103,9 @@ There are absolute constants $a>0$ and $K<\infty$ such that
 All four constants are independent of $\Om$. The proof is non-effective.
 \end{theorem}
 
-Payne's comparison \cite{P} is the \emph{non-strict} inequality
-$\lambda_{k+1}\le\Lambda_k$. Friedlander \cite{F04} studied the first
+Payne's conjecture, formulated in 1955 \cite[p.~528]{P}, is the
+\emph{non-strict} shifted inequality $\lambda_{k+1}\le\Lambda_k$ for
+every $k\ge1$. Friedlander \cite{F04} studied the first
 comparison and related inequalities; his note \cite{F21} discusses a
 boundary formulation and the admissibility of trial functions.
 Levitin and Polterovich \cite{LP} prove the non-strict comparison for odd
@@ -117,9 +118,16 @@ works is needed in the proof.
 
 \subsection{Consequences of the counting estimate}
 
-The form argument in Section~\ref{sec:index} gives $G(t)\ge0$ at every
-energy. This proves the assertion with the additive constant once
-\eqref{eq:perimeter} is known. In fact, for every $t>0$,
+Kelliher \cite[Theorem~1.1]{K} proved $\lambda_k<\nu_k$ on bounded
+planar Lipschitz domains, where $\nu_k$ is the $k$th Stokes eigenvalue.
+Since $u\mapsto\nabla^\perp u$ takes clamped trials to divergence-free
+Dirichlet fields with the same Rayleigh quotient, $\nu_k\le\Lambda_k$.
+Thus we have the strict same-index inequality $\lambda_k<\Lambda_k$.
+With our endpoints this is equivalent to $G(t)\ge0$ for all $t>0$:
+take $t=\Lambda_k$ in one direction and $k=b(t)>0$ in the other.
+The form argument in Section~\ref{sec:index} recovers this baseline
+directly. Together with \eqref{eq:perimeter} it gives the assertion
+with the additive constant. In fact, for every $t>0$,
 \[
   G(t)\ge\min\{d(t),(cP\sqrt t-C)_+\},\qquad x_+=\max\{x,0\},
 \]
@@ -239,19 +247,32 @@ it is not a spectral remainder estimate. We use no two-term Weyl law.
 
 \subsection{Outline and normalization}
 
-We count additional negative directions of a single form, without
-subtracting separate Weyl estimates or identifying the two boundary
-monodromies. An exact
-Helmholtz solution supplies a direction orthogonal to the clamped space
-for this form. Its gain is a boundary flux less the energy of a harmonic
-extension. Three successive chords suffice for a positive gain if the
-four angles of incidence, measured from the tangents, sum to more than
+Safarov \cite[Theorem~1.7]{S08} established the abstract index formula
+for nested form domains, including the nullity correction at an
+eigenvalue. For the Dirichlet--Neumann problem, Safarov and Filonov
+\cite{SF10} estimated the difference of counts, and Safarov
+\cite[Section~2.3]{S13} used entire Helmholtz waves and an integral
+operator on the frequency sphere to bound it from below.
+
+Our nested form domains are $H^2_0(\Om)\subset\mathcal D(-\Delta_D)$
+in $H^1_0(\Om)$. For this Dirichlet--buckling pair we realize the index
+on entire Helmholtz waves through $Q(w)$ in \eqref{eq:boundary}: the
+boundary flux minus the energy of the harmonic extension. The new
+quantitative step is to obtain a positive space of dimension
+$\gtrsim P\sqrt t$ under the hypotheses of \eqref{eq:perimeter},
+uniformly over planar convex domains without smoothness or aspect-ratio
+restrictions.
+
+When the transverse size grows in wavelength units, we construct the
+positive space directly. Three successive chords suffice for a positive
+gain if the four angles of incidence, measured from the tangents, sum to more than
 $\pi$. We first find such chords in a limiting body, then construct a
 space of middle waves and synthesize the neighboring waves from their
 traces. The estimates hold for arbitrary superpositions. Only a finite
 regular trajectory of the limit is needed; the approximating boundaries
-need not be smooth. If the transverse size stays bounded we instead
-localize into periodic rectangles.
+need not be smooth. If the transverse size stays bounded, we instead
+estimate the counting difference by localization into periodic rectangles;
+the dimension bound then follows from the exact index formula.
 
 Dilating $\Om$ by $\sqrt t$ divides both spectra by $t$. Henceforth the
 energy is one, and all lengths, including $D$ and $P$, refer to the
@@ -266,12 +287,16 @@ Let $A=-\Delta_D$ on $L^2(\Om)$ and set
   X=\mathcal D(A)=\{u\in H^1_0(\Om):\Delta u\in L^2(\Om)\},
   \qquad Y=H^2_0(\Om).
 \]
-On $X$ consider the Hermitian form
+In $H^1_0(\Om)$ with the gradient inner product, the positive form
+$a[u]=\norm{\Delta u}_2^2$ on the nested domains $Y\subset X$ gives
+the buckling spectrum on $Y$ and, by expansion in the Dirichlet
+eigenbasis, the ordinary Dirichlet spectrum on $X$. At energy one the
+shifted form on $X$ is
 \[
   B(u,v)=\ip{Au}{Av}-\ip{\nabla u}{\nabla v}.
 \]
-Its negative index is $d(1)$ and its radical is $\ker(A-1)$, by the
-Dirichlet eigenbasis. The clamped eigenfunctions with $\Lambda_j\le1$
+Its negative index is $d(1)$ and its radical is $\ker(A-1)$.
+The clamped eigenfunctions with $\Lambda_j\le1$
 span a nonpositive space $E\subset Y$ of dimension $b(1)$. Moreover
 $Y\cap\ker(A-1)=\{0\}$: the zero extension of such a function belongs
 to $H^2(\R^2)$ and solves $(-\Delta-1)u=0$ on $\R^2$. Its Fourier
@@ -295,6 +320,13 @@ and Green's formula for $w$. Only Lipschitz regularity is needed.
 Away from a Dirichlet eigenvalue this is the difference of the Helmholtz
 and harmonic Dirichlet-to-Neumann forms.
 
+For comparison, in Safarov's Dirichlet--Neumann construction
+\cite[(2.7)--(2.9)]{S13}, half the quadratic form of the integral
+operator on the unit sphere equals $\norm{\nabla w}_2^2-\norm w_2^2$
+for the corresponding wave $w$. This is precisely the flux term in
+\eqref{eq:boundary}. Here we subtract the harmonic energy and seek
+positive rather than negative directions.
+
 \begin{proposition}[Index principle]\label{prop:index}
 Let $u\mapsto w(u)$ be a linear family of entire Helmholtz solutions
 on a parameter space of dimension $m$. If $Q(w(u))>0$ for every
@@ -315,11 +347,21 @@ Consequently $b(1)+m\le d(1)$, also for $m=0$.
 
 \subsection{The nullity correction}
 
-Only \eqref{eq:index} will be needed. We give the converse to identify
-the index at a common eigenvalue, where simply subtracting the negative
-indices of the full and restricted forms would give the wrong endpoint.
-The positive (respectively negative) index is the supremum of dimensions
-of strictly positive (respectively negative) subspaces.
+Only \eqref{eq:index} is needed for the counting estimate. To see the
+role of the endpoints, put
+$Y^{\perp_B}=\{v\in X:B(v,z)=0\text{ for all }z\in Y\}$.
+In Safarov's theorem \cite[Theorem~1.7]{S08}, $X$ plays the abstract
+Neumann role and $Y$ the Dirichlet role. Both counts there are strict;
+the nullity correction counts the restricted eigenspace modulo common
+eigenvectors. Since $Y\cap\ker(A-1)=\{0\}$, the correction is the full
+buckling multiplicity $m=\#\{j:\Lambda_j=1\}$. The identity becomes
+\[
+  d(1)=\underbrace{\#\{j:\Lambda_j<1\}+m}_{b(1)}
+             +\ind_-\bigl(B|_{Y^{\perp_B}}\bigr).
+\]
+Here $\ind_\pm$ denotes the supremum of the dimensions of strictly
+positive or strictly negative subspaces, respectively. We give a direct
+proof and show that entire waves suffice to realize the index.
 
 \begin{proposition}[Exact index]\label{prop:exact}
 On either the finite sums of plane waves of frequency one or the
@@ -501,10 +543,18 @@ neighborhood. Suppose the fixed set has positive measure. At almost
 every point of it the regularity conditions just stated hold and the
 point is a Lebesgue density point of the set in $(s_0,p_0)$.
 
+All first-order expansions in this argument are conditional: increments
+are taken along the full-measure set of regular configurations specified
+above, not just along periodic ones. In particular,
+$D_{(s_0,p_0)}(s_0,s_1,s_2)$ denotes the matrix of the linear part of
+such an expansion, and $\partial s_1/\partial p_0$ denotes its
+corresponding entry. We do not assume classical differentiability of the
+billiard map on an open neighborhood.
+
 Use local real lifts of the arclengths and write $q(s)$ for the
-boundary parametrization. The next two impact parameters $s_1,s_2$
-have first-order expansions at the chosen point along regular nearby
-configurations. To see this, a transverse intersection is continuous:
+boundary parametrization. To obtain the expansions of the next two
+impact parameters $s_1,s_2$, first note that a transverse intersection
+is continuous:
 points of its ray just before the impact are interior, and those just
 after it exterior. In the equation
 \[
@@ -641,9 +691,15 @@ normal give the last assertions.
 \end{proof}
 
 \begin{lemma}[Synthesis]\label{lem:synthesis}
-In any sufficiently small cone about $\omega_*$ choose a smooth real
-cutoff $0\le\chi\le1$, supported in the cone and equal to one near its
-center. For compactly supported $g\in H^1_0(I)$ put
+Assume that the graph $\gamma$ and the angular cone satisfy the
+transversality and small-slope hypotheses of Lemma~\ref{lem:restriction}.
+For $\omega_*=(p,\pm r)$ with $r=\sqrt{1-p^2}>0$, take the cone about
+$\omega_*$ sufficiently narrow to lie on one branch with
+$\abs{\sin\theta}\ge r/2$. Let $\gamma(s)=(s,f(s))$ on $I$ with $f$
+Lipschitz and $\abs{f'}\le\delta$ almost everywhere, where $\delta$ is
+sufficiently small ($\delta<r/4$ suffices). Choose a smooth real cutoff
+$0\le\chi\le1$ supported in the cone and equal to one near $\omega_*$.
+For compactly supported $g\in H^1_0(I)$ put
 \begin{equation}\label{eq:density}
  a_g(\theta)=\frac{r\chi(\theta)}{\sqrt{2\pi}}
           \int_I e^{-\ii\gamma(u)\cdot\omega}g(u)\dd u .
@@ -1298,11 +1354,15 @@ bounded away from zero. It is this use of compactness that makes the
 uniform constants non-effective.
 \end{proof}
 
-\begin{remark}[Numerical checks]
-Independent numerical consistency checks on the disk and square are
-provided by \mbox{\nolinkurl{verify/check_models.py}} and
-\mbox{\nolinkurl{verify/check_waves.py}}. Neither script nor its output
-is used in any step of the proof.
+\begin{remark}[Numerical experiments]
+The disk and square calculations are finite model-consistency experiments,
+not independent numerical verifications of the analytical proofs.
+The scripts \mbox{\nolinkurl{verify/check_models.py}} and
+\mbox{\nolinkurl{verify/check_waves.py}} share the implementation of the
+finite reflection matrix. The latter script synthesizes reflected waves
+using a discretized tangential-frequency
+integral with a rectangular window instead of the smooth angular cutoff
+of Lemma~\ref{lem:synthesis}. No proof uses the numerical results.
 \end{remark}
 
 \clearpage
@@ -1332,6 +1392,12 @@ L.~Friedlander, \emph{On the paper ``The Payne conjecture for Dirichlet
 and buckling eigenvalues'', by Genquian Liu}, preprint (2021).
 \arxiv{2109.08821}.
 
+\bibitem[K]{K}
+J.~P.~Kelliher, \emph{Eigenvalues of the Stokes operator versus the
+Dirichlet Laplacian in the plane},
+\href{https://doi.org/10.2140/pjm.2010.244.99}{Pacific J. Math.
+\textbf{244} (2010), no.~1, 99--132}.
+
 \bibitem[LP]{LP}
 M.~Levitin and I.~Polterovich, \emph{Payne's conjecture for buckling
 eigenvalues of odd index}, preprint, September 2026. \arxiv{2609.12235v2}.
@@ -1346,6 +1412,25 @@ M.~Rychlik, \emph{Periodic points of the billiard ball map in a convex
 domain}, \href{https://doi.org/10.4310/jdg/1214443290}{J. Differential Geom.
 \textbf{30} (1989), 191--205}.
 
+\bibitem[S08]{S08}
+Yu.~Safarov, \emph{On the comparison of the Dirichlet and Neumann
+counting functions}, in \emph{Spectral Theory of Differential Operators},
+\href{https://doi.org/10.1090/trans2/225/13}{Amer. Math. Soc. Transl.
+(2) \textbf{225} (2008), 191--204}. \arxiv{0812.2554}.
+
+\bibitem[S13]{S13}
+Yu.~Safarov, \emph{Lower bounds for the counting function of integral
+operators}, in \emph{Operator Theory, Pseudo-Differential Equations, and
+Mathematical Physics},
+\href{https://doi.org/10.1007/978-3-0348-0537-7_17}{Oper. Theory Adv.
+Appl. \textbf{228} (2013), 343--354}. \arxiv{1308.4078}.
+
+\bibitem[SF10]{SF10}
+Yu.~G.~Safarov and N.~D.~Filonov, \emph{Asymptotic estimates of the
+difference between the Dirichlet and Neumann counting functions},
+\href{https://doi.org/10.1007/s10688-010-0039-5}{Funct. Anal. Appl.
+\textbf{44} (2010), no.~4, 286--294}.
+
 \bibitem[W]{W}
 M.~Wojtkowski, \emph{Two applications of Jacobi fields to the billiard
 ball problem}, \href{https://doi.org/10.4310/jdg/1214455290}{J. Differential
@@ -1359,7 +1444,7 @@ on planar convex domains}, Zenodo, December 2026.
 \bibitem[WP2]{WP2}
 Peiwei Wu and Qian Peng, \emph{A uniform perimeter deficit for the
 Dirichlet counting function on planar convex domains}, Zenodo, December 2026.
-\doi{10.5281/zenodo.25319549}.
+\doi{10.5281/zenodo.25321093}.
 
 \end{thebibliography}
 \end{document}

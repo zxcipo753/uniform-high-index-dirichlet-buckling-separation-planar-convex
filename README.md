@@ -2,7 +2,7 @@
 
 [Peiwei Wu](https://orcid.org/0009-0008-3096-1669) and [Qian Peng](https://orcid.org/0009-0009-2486-2485)  
 Correspondence: [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)  
-Version `1.0.0` · 2026-12-17 · MIT
+Version `1.1.0` · 2026-12-17 · MIT
 
 [Read the paper](main.pdf) · [LaTeX source](main.tex) · [Citation](CITATION.cff) · [Repository](https://github.com/zxcipo753/uniform-high-index-dirichlet-buckling-separation-planar-convex)
 
@@ -27,11 +27,11 @@ $$
 \lambda_{k+\lceil a\sqrt{k}\rceil}(\Omega)<\Lambda_k(\Omega)\qquad(k\ge K).
 $$
 
-The constants are independent of the domain and non-effective. The disk shows that the order $\sqrt{k}$ is sharp. If the domain lies in a strip of width $w$ with $P/w\ge R_0/(\sqrt{2}\,\pi)$, then $\lambda_{k+1}<\Lambda_k$ for **every** $k\ge 1$. The strict all-index inequality is false in general: the unit disk has $\lambda_2=\Lambda_1$ and $\lambda_4=\Lambda_3$. Payne's comparison uses a non-strict inequality.
+The constants are independent of the domain and non-effective. The disk shows that the order $\sqrt{k}$ is sharp. If the domain lies in a strip of width $w$ with $P/w\ge R_0/(\sqrt{2}\,\pi)$, then $\lambda_{k+1}<\Lambda_k$ for **every** $k\ge 1$. The strict all-index inequality is false in general: the unit disk has $\lambda_2=\Lambda_1$ and $\lambda_4=\Lambda_3$. Payne's conjecture (1955, p. 528) asks for the non-strict shift $\lambda_{k+1}\le\Lambda_k$ at every index.
 
 ## Guide to the proof
 
-- **Sections 1–2.** An exact index formula on Helmholtz solutions accounts for the strict and closed endpoints, even at common eigenvalues.
+- **Sections 1–2.** Safarov's abstract index theorem for nested form domains accounts for the different endpoints, even at common eigenvalues. We realize the Dirichlet–buckling index as the positive index of $Q$ on entire Helmholtz waves.
 - **Sections 3–6.** A three-chord billiard trajectory with four distinct contacts gives a positive space of waves. The estimates apply to arbitrary linear combinations.
 - **Sections 7–9.** Separated wave families handle long domains with growing transverse size. For bounded transverse size, a periodic rectangle loses an interval of longitudinal frequencies. Compactness makes the conclusion uniform.
 
@@ -45,16 +45,18 @@ From the repository root, build the PDF with Tectonic:
 tectonic main.tex
 ```
 
-The optional numerical checks require Python 3, NumPy and SciPy. With these dependencies installed, run:
+The optional numerical experiments require Python 3, NumPy and SciPy. With these dependencies installed, run:
 
 ```sh
 python3 verify/check_models.py
 python3 verify/check_waves.py
 ```
 
-`check_models.py` compares disk and square counts with boundary and wave indices, including at spectral poles. It also checks the finite angle criterion and the strip estimate. `check_waves.py` evaluates the flux and harmonic cost of reflected waves on the disk and square, including superpositions. Both scripts are independent consistency checks, not steps in the proof.
+`verify/check_models.py` compares disk and square counts with boundary and wave indices, including at spectral poles. It also checks the finite angle criterion and the strip estimate. `verify/check_waves.py` evaluates the flux and harmonic cost of reflected waves on the disk and square, including superpositions.
+
+These are **finite model-consistency experiments**, not independent numerical verifications of the analytical proofs. Both scripts use the same finite reflection matrix (`chain` in `check_models.py`). For the reflected waves, `check_waves.py` discretizes the tangential-frequency integral with a rectangular window instead of using the smooth angular cutoff of Lemma 5.2.
 
 ## Independent companion papers
 
 - Peiwei Wu and Qian Peng, [*The second and fourth Payne comparisons on planar convex domains*](https://doi.org/10.5281/zenodo.25319643), Zenodo, December 2026.
-- Peiwei Wu and Qian Peng, [*A uniform perimeter deficit for the Dirichlet counting function on planar convex domains*](https://doi.org/10.5281/zenodo.25319549), Zenodo, December 2026.
+- Peiwei Wu and Qian Peng, [*A uniform perimeter deficit for the Dirichlet counting function on planar convex domains*](https://doi.org/10.5281/zenodo.25321093), Zenodo, December 2026.
